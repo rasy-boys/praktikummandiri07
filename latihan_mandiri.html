@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Penilaian Mahasiswa</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    input { display: block; margin: 6px 0 14px; padding: 6px; }
+    #hasil { font-weight: bold; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h2>Form Penilaian Mahasiswa</h2>
+
+  <label for="nama">Nama Mahasiswa</label>
+  <input type="text" id="nama">
+
+  <label for="nilai">Nilai (0-100)</label>
+  <input type="number" id="nilai">
+
+  <button id="btnProses">Proses Nilai</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    function tentukanStatus(nilai) {
+      if (nilai >= 60) {
+        return "Lulus";
+      }
+      return "Tidak Lulus";
+    }
+
+    const inputNama = document.getElementById("nama");
+    const inputNilai = document.getElementById("nilai");
+    const hasil = document.getElementById("hasil");
+
+    document.getElementById("btnProses").addEventListener("click", function () {
+      const nama = inputNama.value.trim();
+      const nilaiTeks = inputNilai.value.trim();
+
+      if (nama === "") {
+        hasil.textContent = "Nama wajib diisi";
+        return;
+      }
+      if (nilaiTeks === "") {
+        hasil.textContent = "Nilai wajib diisi";
+        return;
+      }
+
+      const nilai = Number(nilaiTeks);
+      if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+        hasil.textContent = "Nilai harus 0–100";
+        return;
+      }
+
+      hasil.textContent = nama + " — " + nilai + " — " + tentukanStatus(nilai);
+    });
+  </script>
+</body>
+</html>
